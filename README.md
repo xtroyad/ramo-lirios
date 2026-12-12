@@ -31,7 +31,7 @@ La página respeta la preferencia de movimiento reducido (`prefers-reduced-motio
 | Archivo      | Contenido                                |
 | ------------ | ---------------------------------------- |
 | `index.html` | Estructura de la página                  |
-| `styles.css` | Fondo, título y tamaño del lienzo        |
+| `styles.css` | Fondo, lienzo, carrusel y visor          |
 | `ramo.js`    | Modelo 3D del ramo y dibujo con ASCII    |
 | `fotos.js`   | Carrusel y visor con zoom                |
 | `fotos/`     | Las fotos del carrusel                   |
