@@ -2,7 +2,7 @@
 
 Página estática con un ramo de lirios color rosa palo en 3D, dibujado con arte ASCII y girando, con un carrusel de fotos debajo. Está hecha con HTML, CSS y JavaScript propios: sin dependencias ni recursos externos.
 
-**En línea:** https://xtroyad.github.io/lirios-rosa-palo/
+**En línea:** https://xtroyad.github.io/ramo-lirios/
 
 ## Cómo verla
 
