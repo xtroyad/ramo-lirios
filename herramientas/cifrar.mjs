@@ -40,4 +40,8 @@ await writeFile(
   new URL('../fotos-cifradas.js', import.meta.url),
   `/* Generado por herramientas/cifrar.mjs: no editar a mano */\nwindow.FOTOS_CIFRADAS = ${contenido};\n`,
 );
+// Cambia la versión en index.html para que ningún navegador use las fotos antiguas
+const pagina = new URL('../index.html', import.meta.url);
+const html = await readFile(pagina, 'utf8');
+await writeFile(pagina, html.replace(/fotos-cifradas\.js(\?v=\w+)?/, `fotos-cifradas.js?v=${Date.now()}`));
 console.log(`${fotos.length} fotos cifradas en fotos-cifradas.js`);
