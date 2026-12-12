@@ -3,117 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2b2028">
+  <meta name="theme-color" content="#1b141a">
   <title>Lirios rosa palo</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Piezas del lirio, definidas una sola vez y reutilizadas en cada flor -->
-  <svg class="definiciones" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="rosa-exterior" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-96">
-        <stop offset="0" stop-color="#b7c08c"/>
-        <stop offset="0.2" stop-color="#cf8f98"/>
-        <stop offset="0.55" stop-color="#e3b6ba"/>
-        <stop offset="0.88" stop-color="#eecfd0"/>
-        <stop offset="1" stop-color="#c98d97"/>
-      </linearGradient>
-      <linearGradient id="rosa-interior" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-92">
-        <stop offset="0" stop-color="#c3cb98"/>
-        <stop offset="0.2" stop-color="#dca5ab"/>
-        <stop offset="0.55" stop-color="#eecbcd"/>
-        <stop offset="0.9" stop-color="#f8e6e4"/>
-        <stop offset="1" stop-color="#dcadb3"/>
-      </linearGradient>
-
-      <!-- Tépalo exterior: estrecho y apuntado -->
-      <g id="tepalo-exterior">
-        <path d="M0 0C-10-14-23-38-19-60C-16-75-5-83 0-97C5-83 16-75 19-60C23-38 10-14 0 0Z"
-              fill="url(#rosa-exterior)" stroke="#b97883" stroke-width="0.7"/>
-        <path d="M0-6Q2-48 0-89" fill="none" stroke="#b76f7d" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-        <path d="M-2-10Q-13-40-9-68M2-10Q13-40 9-68" fill="none" stroke="#b76f7d" stroke-width="0.6" opacity="0.45"/>
-      </g>
-
-      <!-- Tépalo interior: ancho, con motas cerca de la garganta -->
-      <g id="tepalo-interior">
-        <path d="M0 0C-12-12-32-36-29-60C-26-79-8-80 0-93C8-80 26-79 29-60C32-36 12-12 0 0Z"
-              fill="url(#rosa-interior)" stroke="#c38690" stroke-width="0.7"/>
-        <path d="M0-6Q-2-48 0-85" fill="none" stroke="#bd7885" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-        <path d="M-3-10Q-19-40-15-66M3-10Q19-40 15-66" fill="none" stroke="#bd7885" stroke-width="0.6" opacity="0.45"/>
-        <g fill="#a4566a" opacity="0.75">
-          <circle cx="-6" cy="-27" r="1.2"/><circle cx="7" cy="-31" r="1.4"/>
-          <circle cx="-10" cy="-37" r="1"/><circle cx="4" cy="-22" r="0.9"/>
-          <circle cx="10" cy="-42" r="1"/><circle cx="-5" cy="-44" r="1.1"/>
-          <circle cx="13" cy="-34" r="0.7"/><circle cx="-13" cy="-45" r="0.7"/>
-        </g>
-      </g>
-
-      <!-- Estambre: filamento largo y antera atravesada -->
-      <g id="estambre">
-        <path d="M0 0C1-22 4-42 15-61" fill="none" stroke="#a7b073" stroke-width="1.5" stroke-linecap="round"/>
-        <g transform="translate(15 -61) rotate(31)">
-          <rect x="-8" y="-2.7" width="16" height="5.4" rx="2.7" fill="#8f4a34"/>
-          <path d="M-5.5-0.6H5.5" stroke="#c9825a" stroke-width="1.1" stroke-linecap="round"/>
-        </g>
-      </g>
-
-      <!-- Flor completa: 3 tépalos detrás, 3 delante, 6 estambres y pistilo -->
-      <g id="lirio">
-        <use href="#tepalo-exterior"/>
-        <use href="#tepalo-exterior" transform="rotate(120)"/>
-        <use href="#tepalo-exterior" transform="rotate(240)"/>
-        <use href="#tepalo-interior" transform="rotate(60)"/>
-        <use href="#tepalo-interior" transform="rotate(180)"/>
-        <use href="#tepalo-interior" transform="rotate(300)"/>
-
-        <use href="#estambre" transform="rotate(8)"/>
-        <use href="#estambre" transform="rotate(66) scale(0.93)"/>
-        <use href="#estambre" transform="rotate(131) scale(1.04)"/>
-        <use href="#estambre" transform="rotate(187) scale(0.95)"/>
-        <use href="#estambre" transform="rotate(248) scale(1.02)"/>
-        <use href="#estambre" transform="rotate(305) scale(0.9)"/>
-
-        <path d="M0 0C-4-24-12-47-5-74" fill="none" stroke="#97a666" stroke-width="2.1" stroke-linecap="round"/>
-        <g fill="#8d9a57">
-          <circle cx="-7.6" cy="-74.5" r="2.8"/>
-          <circle cx="-2.6" cy="-75" r="2.8"/>
-          <circle cx="-5" cy="-78.4" r="2.8"/>
-        </g>
-        <circle r="6.5" fill="#b4bd84"/>
-        <circle r="3" fill="#d3d8a8"/>
-      </g>
-    </defs>
-  </svg>
-
   <main>
-    <h1>Lirios rosa palo</h1>
-
-    <div class="jardin" role="img" aria-label="Siete lirios de color rosa palo que giran: uno grande en el centro y seis pequeños a su alrededor">
-      <div class="corona">
-        <div class="satelite" style="--angulo: 0deg; --giro: 10deg; --vuelta: 17s">
-          <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-        </div>
-        <div class="satelite" style="--angulo: 60deg; --giro: 85deg; --vuelta: 21s">
-          <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-        </div>
-        <div class="satelite" style="--angulo: 120deg; --giro: 40deg; --vuelta: 19s">
-          <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-        </div>
-        <div class="satelite" style="--angulo: 180deg; --giro: 115deg; --vuelta: 23s">
-          <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-        </div>
-        <div class="satelite" style="--angulo: 240deg; --giro: 25deg; --vuelta: 18s">
-          <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-        </div>
-        <div class="satelite" style="--angulo: 300deg; --giro: 70deg; --vuelta: 22s">
-          <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-        </div>
-      </div>
-
-      <div class="centro">
-        <svg class="flor" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-      </div>
+    <div class="escena">
+      <canvas id="ramo" role="img" aria-label="Ramo de lirios rosa palo en arte ASCII, envuelto en papel con un lazo, girando"></canvas>
     </div>
+
+    <section class="carrusel" aria-label="Fotos">
+      <button type="button" class="flecha" data-paso="-1" aria-label="Foto anterior">&#8249;</button>
+      <div class="pista">
+        <button type="button" class="miniatura">
+          <img src="fotos/acuario.jpg" alt="Foto en un acuario" width="2000" height="1500">
+        </button>
+        <button type="button" class="miniatura">
+          <img src="fotos/catedral.jpg" alt="Foto de noche frente a una catedral iluminada" width="1149" height="1551">
+        </button>
+      </div>
+      <button type="button" class="flecha" data-paso="1" aria-label="Foto siguiente">&#8250;</button>
+    </section>
+    <noscript>Para ver el ramo y ampliar las fotos hay que activar JavaScript.</noscript>
   </main>
+
+  <dialog class="visor" aria-label="Foto ampliada">
+    <div class="marco">
+      <img alt="" draggable="false">
+    </div>
+    <div class="controles">
+      <button type="button" data-accion="anterior" aria-label="Foto anterior">&#8249;</button>
+      <button type="button" data-accion="alejar" aria-label="Reducir">&#8722;</button>
+      <button type="button" data-accion="acercar" aria-label="Aumentar">&#43;</button>
+      <button type="button" data-accion="siguiente" aria-label="Foto siguiente">&#8250;</button>
+      <button type="button" data-accion="cerrar" aria-label="Cerrar">&#215;</button>
+    </div>
+  </dialog>
+
+  <script src="ramo.js"></script>
+  <script src="fotos.js"></script>
 </body>
 </html>
