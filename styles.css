@@ -85,11 +85,6 @@ canvas {
   object-position: 50% 40%;
 }
 
-/* Las fotos verticales se encuadran en las personas */
-.miniatura img[src$="catedral.jpg"] {
-  object-position: 60% 62%;
-}
-
 button {
   color: inherit;
   font: inherit;
@@ -160,4 +155,59 @@ button {
   justify-content: center;
   gap: 0.75rem;
   padding: 0.75rem;
+}
+
+/* ---------- Código de acceso ---------- */
+
+.bloqueado main {
+  visibility: hidden;
+}
+
+.puerta {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.puerta form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.puerta label {
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.puerta input,
+.puerta button {
+  width: 11rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(241, 217, 218, 0.4);
+  border-radius: 999px;
+  background: rgba(48, 34, 44, 0.8);
+  text-align: center;
+}
+
+.puerta input {
+  color: inherit;
+  font-size: 1.3rem;
+  letter-spacing: 0.4em;
+}
+
+.puerta button {
+  cursor: pointer;
+}
+
+.puerta button:hover {
+  background: rgba(120, 70, 92, 0.85);
+}
+
+.aviso {
+  min-height: 1.4em;
 }

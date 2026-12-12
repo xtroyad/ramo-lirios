@@ -1,9 +1,9 @@
-/* Carrusel de fotos y visor con zoom */
+/* Código de acceso, carrusel de fotos y visor con zoom */
 (() => {
   'use strict';
 
   const pista = document.querySelector('.pista');
-  const miniaturas = [...pista.querySelectorAll('.miniatura')];
+  let miniaturas = []; // se crean al acertar el código
   const visor = document.querySelector('.visor');
   const marco = visor.querySelector('.marco');
   const foto = marco.querySelector('img');
@@ -28,7 +28,71 @@
     actual = vuelta(Math.round(pista.scrollLeft / pista.clientWidth));
   }, { passive: true });
 
-  miniaturas.forEach((boton, i) => boton.addEventListener('click', () => abrir(i)));
+  function crear(fotos) {
+    miniaturas = fotos.map(({ url, alt, foco }, i) => {
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'miniatura';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = alt;
+      img.draggable = false;
+      img.style.objectPosition = foco;
+      boton.append(img);
+      boton.addEventListener('click', () => abrir(i));
+      pista.append(boton);
+      return boton;
+    });
+  }
+
+  /* ---------- Código de acceso ---------- */
+
+  // Las fotos están cifradas y el código es la clave: no aparece en ningún archivo
+  const puerta = document.querySelector('.puerta');
+  const formulario = puerta.querySelector('form');
+  const campo = formulario.querySelector('input');
+  const entrar = formulario.querySelector('button');
+  const aviso = formulario.querySelector('.aviso');
+
+  const bytes = (texto) => Uint8Array.from(atob(texto), (c) => c.charCodeAt(0));
+
+  async function descifrar(codigo) {
+    const { sal, iteraciones, fotos } = window.FOTOS_CIFRADAS;
+    const material = await crypto.subtle.importKey(
+      'raw', new TextEncoder().encode(codigo), 'PBKDF2', false, ['deriveKey']);
+    const clave = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(sal), iterations: iteraciones },
+      material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return Promise.all(fotos.map(async ({ alt, foco, iv, datos }) => {
+      const claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, clave, bytes(datos));
+      return { alt, foco, url: URL.createObjectURL(new Blob([claro], { type: 'image/jpeg' })) };
+    }));
+  }
+
+  formulario.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!window.FOTOS_CIFRADAS || !window.crypto || !crypto.subtle) {
+      aviso.textContent = 'No se ha podido cargar. Recarga la página.';
+      return;
+    }
+    entrar.disabled = true;
+    aviso.textContent = 'Comprobando…';
+    try {
+      crear(await descifrar(campo.value.trim()));
+      puerta.remove();
+      document.body.classList.remove('bloqueado');
+    } catch {
+      aviso.textContent = 'Código incorrecto';
+      campo.value = '';
+      campo.focus();
+      entrar.disabled = false;
+    }
+  });
+
+  // Al volver con el botón «atrás» también se pide de nuevo
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) location.reload();
+  });
 
   /* ---------- Visor ---------- */
 

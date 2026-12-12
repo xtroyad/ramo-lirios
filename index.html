@@ -7,7 +7,16 @@
   <title>Lirios rosa palo</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="bloqueado">
+  <div class="puerta">
+    <form autocomplete="off">
+      <label for="codigo">Introduce el código</label>
+      <input id="codigo" type="password" inputmode="numeric" autocomplete="off" maxlength="32" required autofocus>
+      <button type="submit">Entrar</button>
+      <p class="aviso" role="alert"></p>
+    </form>
+  </div>
+
   <main>
     <div class="escena">
       <canvas id="ramo" role="img" aria-label="Ramo de lirios rosa palo en arte ASCII, envuelto en papel con un lazo, girando"></canvas>
@@ -15,17 +24,10 @@
 
     <section class="carrusel" aria-label="Fotos">
       <button type="button" class="flecha" data-paso="-1" aria-label="Foto anterior">&#8249;</button>
-      <div class="pista">
-        <button type="button" class="miniatura">
-          <img src="fotos/acuario.jpg" alt="Foto en un acuario" width="2000" height="1500">
-        </button>
-        <button type="button" class="miniatura">
-          <img src="fotos/catedral.jpg" alt="Foto de noche frente a una catedral iluminada" width="1149" height="1551">
-        </button>
-      </div>
+      <div class="pista"></div>
       <button type="button" class="flecha" data-paso="1" aria-label="Foto siguiente">&#8250;</button>
     </section>
-    <noscript>Para ver el ramo y ampliar las fotos hay que activar JavaScript.</noscript>
+    <noscript>Para ver la página hay que activar JavaScript.</noscript>
   </main>
 
   <dialog class="visor" aria-label="Foto ampliada">
@@ -42,6 +44,7 @@
   </dialog>
 
   <script src="ramo.js"></script>
+  <script src="fotos-cifradas.js"></script>
   <script src="fotos.js"></script>
 </body>
 </html>

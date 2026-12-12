@@ -592,7 +592,8 @@
     cuadro = requestAnimationFrame(animar);
     const transcurrido = t - anterior;
     if (anterior && transcurrido < 30) return; // unos 30 fotogramas por segundo bastan
-    if (document.querySelector('dialog[open]')) return; // en pausa mientras se ve una foto
+    // En pausa mientras se pide el código o se ve una foto
+    if (document.body.classList.contains('bloqueado') || document.querySelector('dialog[open]')) return;
     if (anterior) angulo += (Math.min(transcurrido, 100) / VUELTA_MS) * 2 * Math.PI;
     anterior = t;
     dibujar(angulo);
